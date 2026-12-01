@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artashes – Projects</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #0d1117; color: #e6edf3; }
+    h1 { margin-bottom: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 16px; }
+    .card h3 { margin: 0 0 8px; }
+    .card p { color: #9da7b3; font-size: 14px; min-height: 40px; }
+    a { color: #58a6ff; text-decoration: none; margin-right: 12px; font-size: 14px; }
+    .lang { font-size: 12px; color: #7d8590; }
+  </style>
+</head>
+<body>
+  <h1>My Projects</h1>
+  <p>Everything I've built, pulled live from GitHub.</p>
+  <div class="grid" id="projects">Loading…</div>
+
+  <script>
+    const user = "artashes-tumo";
+    fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=updated`)
+      .then(r => r.json())
+      .then(repos => {
+        const el = document.getElementById("projects");
+        el.innerHTML = "";
+        repos
+          .filter(r => !r.fork && r.name !== `${user}.github.io`)
+          .forEach(r => {
+            const live = r.has_pages
+              ? `<a href="https://${user}.github.io/${r.name}/" target="_blank">Live demo</a>` : "";
+            el.innerHTML += `
+              <div class="card">
+                <h3>${r.name}</h3>
+                <p>${r.description || "No description yet."}</p>
+                <div class="lang">${r.language || ""}</div>
+                <br>${live}<a href="${r.html_url}" target="_blank">Code</a>
+              </div>`;
+          });
+      })
+      .catch(() => document.getElementById("projects").textContent = "Couldn't load projects.");
+  </script>
+</body>
+</html>
