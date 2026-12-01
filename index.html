@@ -4,44 +4,247 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Artashes – Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #0d1117; color: #e6edf3; }
-    h1 { margin-bottom: 4px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
-    .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 16px; }
-    .card h3 { margin: 0 0 8px; }
-    .card p { color: #9da7b3; font-size: 14px; min-height: 40px; }
-    a { color: #58a6ff; text-decoration: none; margin-right: 12px; font-size: 14px; }
-    .lang { font-size: 12px; color: #7d8590; }
+    :root {
+      --pine: #11281c;
+      --pine-2: #173423;
+      --line: #2c4a37;
+      --cream: #f3ead8;
+      --muted: #b4b9a6;
+      --red: #c8312f;
+      --red-dark: #a32522;
+      --gold: #d9a441;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--pine);
+      color: var(--cream);
+      -webkit-font-smoothing: antialiased;
+    }
+    #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top stripe like gift ribbon */
+    .stripe {
+      height: 8px;
+      background: repeating-linear-gradient(135deg, var(--red) 0 14px, var(--cream) 14px 28px);
+    }
+
+    header { padding: 84px 0 40px; border-bottom: 1px solid var(--line); }
+    .kicker { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0; }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(44px, 8vw, 84px);
+      line-height: 1; letter-spacing: -0.02em;
+      margin: 14px 0 0;
+    }
+    h1 em { font-weight: 500; color: var(--red); }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 0; margin-top: 36px; }
+    .stat { padding-right: 28px; margin-right: 28px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat b { display: block; font-family: "Fraunces", serif; font-size: 34px; font-weight: 500; }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    .toolbar {
+      position: sticky; top: 0; z-index: 5;
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+      padding: 18px 0; background: var(--pine); border-bottom: 1px solid var(--line);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .tab {
+      background: none; border: 0; padding: 4px 0; cursor: pointer;
+      font: inherit; font-size: 14px; color: var(--muted);
+      border-bottom: 2px solid transparent;
+    }
+    .tab:hover { color: var(--cream); }
+    .tab.active { color: var(--cream); border-color: var(--red); }
+    .tab small { color: var(--muted); margin-left: 4px; }
+    #q {
+      width: 240px; max-width: 100%; padding: 9px 12px;
+      background: var(--pine-2); border: 1px solid var(--line); border-radius: 4px;
+      color: var(--cream); font: inherit; font-size: 14px; outline: none;
+    }
+    #q::placeholder { color: var(--muted); }
+    #q:focus { border-color: var(--gold); }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px; padding: 32px 0 80px;
+    }
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--pine-2); border: 1px solid var(--line); border-radius: 6px;
+      padding: 22px 22px 18px;
+      transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .num { font-family: "Fraunces", serif; font-style: italic; color: var(--gold); font-size: 15px; }
+    .card h3 {
+      font-family: "Fraunces", serif; font-weight: 500;
+      font-size: 23px; line-height: 1.2; margin: 6px 0 0; flex: 1;
+    }
+    .meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--line);
+      font-size: 13px; color: var(--muted);
+    }
+    .lang { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .links { display: flex; gap: 8px; }
+    .links a {
+      padding: 6px 12px; border-radius: 4px; font-size: 13px; font-weight: 500;
+      text-decoration: none; color: var(--cream); border: 1px solid var(--line);
+    }
+    .links a:hover { border-color: var(--cream); }
+    .links a.live { background: var(--red); border-color: var(--red); }
+    .links a.live:hover { background: var(--red-dark); border-color: var(--red-dark); }
+
+    .message { grid-column: 1 / -1; padding: 48px 0; color: var(--muted); text-align: center; }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 0 48px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--cream); }
+
+    @media (max-width: 600px) {
+      header { padding-top: 56px; }
+      .stat { padding-right: 18px; margin-right: 18px; }
+      #q { width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <h1>My Projects</h1>
-  <p>Everything I've built, pulled live from GitHub.</p>
-  <div class="grid" id="projects">Loading…</div>
+  <canvas id="snow"></canvas>
+  <div class="stripe"></div>
+
+  <div class="wrap">
+    <header>
+      <p class="kicker">Artashes · Projects</p>
+      <h1>Things I've <em>built</em></h1>
+      <div class="stats" id="stats"></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="tabs" id="tabs"></div>
+      <input id="q" type="search" placeholder="Search…" autocomplete="off">
+    </div>
+
+    <main class="grid" id="projects"><div class="message">Loading projects…</div></main>
+
+    <footer>
+      <span>Pulled from GitHub</span>
+      <a id="gh" href="#" target="_blank" rel="noopener">github.com/artashes-tumo</a>
+    </footer>
+  </div>
 
   <script>
     const user = "artashes-tumo";
-    fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=updated`)
+    document.getElementById("gh").href = `https://github.com/${user}`;
+
+    const LANG_COLORS = {
+      JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#a67cd6",
+      Python: "#3572A5", Java: "#b07219", "C#": "#178600", "C++": "#f34b7d",
+      Go: "#00ADD8", Rust: "#dea584", PHP: "#4F5D95", Swift: "#F05138", Blade: "#f7523f"
+    };
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const pretty = name => name.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+    const grid = document.getElementById("projects");
+    const tabsEl = document.getElementById("tabs");
+    const q = document.getElementById("q");
+    let repos = [], activeLang = "All";
+
+    function card(r, i) {
+      const live = r.has_pages
+        ? `<a class="live" href="https://${user}.github.io/${encodeURIComponent(r.name)}/" target="_blank" rel="noopener">Live</a>` : "";
+      return `
+        <article class="card">
+          <span class="num">No. ${String(i + 1).padStart(2, "0")}</span>
+          <h3>${esc(pretty(r.name))}</h3>
+          <div class="meta">
+            <span class="lang">${r.language ? `<i class="dot" style="background:${LANG_COLORS[r.language] || "#b4b9a6"}"></i>${esc(r.language)}` : ""}</span>
+            <span class="links">${live}<a href="${esc(r.html_url)}" target="_blank" rel="noopener">Code</a></span>
+          </div>
+        </article>`;
+    }
+
+    function render() {
+      const term = q.value.trim().toLowerCase();
+      const list = repos.filter(r =>
+        (activeLang === "All" || r.language === activeLang) &&
+        (!term || r.name.toLowerCase().includes(term))
+      );
+      grid.innerHTML = list.length ? list.map(card).join("") : `<div class="message">Nothing matches that.</div>`;
+    }
+
+    function renderTabs() {
+      const counts = {};
+      repos.forEach(r => r.language && (counts[r.language] = (counts[r.language] || 0) + 1));
+      const langs = ["All", ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])];
+      tabsEl.innerHTML = langs.map(l => `
+        <button class="tab ${l === activeLang ? "active" : ""}" data-lang="${esc(l)}">${esc(l)}<small>${l === "All" ? repos.length : counts[l]}</small></button>`).join("");
+    }
+
+    function renderStats() {
+      const live = repos.filter(r => r.has_pages).length;
+      const langs = new Set(repos.map(r => r.language).filter(Boolean)).size;
+      document.getElementById("stats").innerHTML = [
+        [repos.length, "projects"], [live, "live demos"], [langs, "languages"]
+      ].filter(([n]) => n > 0).map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+    }
+
+    tabsEl.addEventListener("click", e => {
+      const b = e.target.closest(".tab");
+      if (!b) return;
+      activeLang = b.dataset.lang;
+      renderTabs(); render();
+    });
+    q.addEventListener("input", render);
+
+    fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`)
       .then(r => r.json())
-      .then(repos => {
-        const el = document.getElementById("projects");
-        el.innerHTML = "";
-        repos
-          .filter(r => !r.fork && r.name !== `${user}.github.io`)
-          .forEach(r => {
-            const live = r.has_pages
-              ? `<a href="https://${user}.github.io/${r.name}/" target="_blank">Live demo</a>` : "";
-            el.innerHTML += `
-              <div class="card">
-                <h3>${r.name}</h3>
-                <p>${r.description || "No description yet."}</p>
-                <div class="lang">${r.language || ""}</div>
-                <br>${live}<a href="${r.html_url}" target="_blank">Code</a>
-              </div>`;
-          });
+      .then(data => {
+        if (!Array.isArray(data)) throw new Error(data.message);
+        repos = data.filter(r => !r.fork && r.name !== `${user}.github.io`);
+        renderStats(); renderTabs(); render();
       })
-      .catch(() => document.getElementById("projects").textContent = "Couldn't load projects.");
+      .catch(() => {
+        grid.innerHTML = `<div class="message">Couldn't load projects. GitHub might be rate-limiting, so try again in a minute.</div>`;
+      });
+
+    // Light snowfall
+    (() => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const c = document.getElementById("snow"), ctx = c.getContext("2d");
+      let w, h, flakes;
+      const resize = () => {
+        w = c.width = innerWidth; h = c.height = innerHeight;
+        flakes = Array.from({ length: Math.round(w / 18) }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.6, s: Math.random() * 0.5 + 0.3, d: Math.random() * Math.PI * 2
+        }));
+      };
+      resize(); addEventListener("resize", resize);
+      (function tick() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(243,234,216,.7)";
+        for (const f of flakes) {
+          f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.3;
+          if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      })();
+    })();
   </script>
 </body>
 </html>
